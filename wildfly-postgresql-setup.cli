@@ -1,0 +1,14 @@
+embed-server --server-config=standalone.xml
+
+module add --name=org.postgresql --resources=/tmp/postgresql-42.7.1.jar --dependencies=javax.api,javax.transaction.api
+
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
+
+data-source add --name=PostgresDS \
+    --jndi-name=java:jboss/datasources/PostgresDS \
+    --driver-name=postgresql \
+    --connection-url=jdbc:postgresql://db:5432/productsdb2 \
+    --user-name=admin \
+    --password=admin123
+
+stop-embedded-server
